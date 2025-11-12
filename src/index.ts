@@ -1,4 +1,4 @@
-import { ServerInferRequest, ServerInferResponses, initContract } from '@ts-rest/core';
+import { ServerInferRequest, ClientInferResponses, initContract } from '@ts-rest/core';
 import { createExpressEndpoints, initServer } from '@ts-rest/express';
 import express from 'express';
 import { z } from 'zod';
@@ -41,23 +41,25 @@ class EchoController {
 
   public async foo(
     req: ServerInferRequest<typeof EchoSchema>['foo'],
-  ): Promise<ServerInferResponses<typeof EchoSchema>['foo']> {
+  ): Promise<ClientInferResponses<typeof EchoSchema>['foo']> {
     return {
       body: {
         output: FooSchema.parse(req.body.input),
       },
       status: 200,
+      headers: new Headers(),
     };
   }
 
   public async bar(
     req: ServerInferRequest<typeof EchoSchema>['bar'],
-  ): Promise<ServerInferResponses<typeof EchoSchema>['bar']> {
+  ): Promise<ClientInferResponses<typeof EchoSchema>['bar']> {
     return {
       body: {
         output: `you said: ${req.body.input}`,
       },
       status: 200,
+      headers: new Headers(),
     };
   }
 }
