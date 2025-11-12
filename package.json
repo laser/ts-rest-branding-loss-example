@@ -1,0 +1,29 @@
+{
+  "name": "example",
+  "version": "0.0.1",
+  "author": "Laser Swenson-Healey <l@s3r.me>",
+  "scripts": {
+    "typecheck": "pnpm exec tsc --noEmit"
+  },
+  "dependencies": {
+    "@ts-rest/core": "^3.26.4",
+    "@ts-rest/express": "^3.26.4",
+    "@ts-rest/open-api": "^3.26.4",
+    "@ts-rest/react-query": "^3.26.4",
+    "typescript": "^5.7.3",
+    "undici": "^7.13.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@tsconfig/node22": "^22.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.18",
+    "@types/multer": "^1.4.9",
+    "@types/node": "24.0.11",
+    "ts-node": "^10.9.1"
+  },
+  "engines": {
+    "node": "24.2.0"
+  },
+  "packageManager": "pnpm@8.7.5"
+}
